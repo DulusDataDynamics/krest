@@ -1,4 +1,3 @@
-
 import {
   Card,
   CardContent,
@@ -23,16 +22,16 @@ export default function PrivacyPolicyPage() {
         </CardHeader>
         <CardContent className="prose prose-sm dark:prose-invert max-w-none space-y-4 text-muted-foreground">
           <p>
-            Company: Dulus Data Dynamics
+            Company: KREST Business Solutions
             <br />
-            Product: Dulus Business Manager (DBM)
+            Product: KREST Business Manager
             <br />
-            Contact: <a href="mailto:dulusdatadynamics@gmail.com" className="text-primary hover:underline">dulusdatadynamics@gmail.com</a>
+            Contact: <a href="mailto:support@krest.co.za" className="text-primary hover:underline">support@krest.co.za</a>
           </p>
 
           <h3 className="text-lg font-semibold text-foreground">1. Overview</h3>
           <p>
-            This Privacy Policy explains how Dulus Data Dynamics collects, uses, and protects your information when you use the DBM platform. We are committed to protecting your privacy and complying with South Africa’s Protection of Personal Information Act (POPIA) and international data standards (GDPR where applicable).
+            This Privacy Policy explains how KREST Business Solutions collects, uses, and protects your information when you use the KREST platform. We are committed to protecting your privacy and complying with South Africa’s Protection of Personal Information Act (POPIA) and international data standards (GDPR where applicable).
           </p>
 
           <h3 className="text-lg font-semibold text-foreground">2. Information We Collect</h3>
@@ -44,7 +43,7 @@ export default function PrivacyPolicyPage() {
               <strong>Account Information:</strong> Name, email, phone number, password, and company details.
             </li>
             <li>
-              <strong>Business Data:</strong> Customer lists, invoices, inventory, and financial records entered by you into DBM.
+              <strong>Business Data:</strong> Customer lists, invoices, inventory, and financial records entered by you into KREST.
             </li>
             <li>
               <strong>Usage Information:</strong> Log data, IP address, browser type, and device information.
@@ -57,12 +56,12 @@ export default function PrivacyPolicyPage() {
 
           <h3 className="text-lg font-semibold text-foreground">3. How We Use Your Information</h3>
           <p>
-            We use the information to: Provide, maintain, and improve DBM; Personalize your experience and display relevant features; Process payments and manage subscriptions; Communicate updates, support messages, or security alerts; Comply with legal obligations.
+            We use the information to: Provide, maintain, and improve KREST; Personalize your experience and display relevant features; Process payments and manage subscriptions; Communicate updates, support messages, or security alerts; Comply with legal obligations.
           </p>
           
           <h3 className="text-lg font-semibold text-foreground">4. Data Storage & Security</h3>
           <p>
-            All data is stored securely on trusted cloud servers. Access is restricted to authorized personnel only. Encryption and regular backups protect your data from loss or misuse. Despite our best efforts, no system is completely secure. You use DBM at your own risk but we implement industry best practices to protect your data.
+            All data is stored securely on trusted cloud servers. Access is restricted to authorized personnel only. Encryption and regular backups protect your data from loss or misuse. Despite our best efforts, no system is completely secure. You use KREST at your own risk but we implement industry best practices to protect your data.
           </p>
 
           <h3 className="text-lg font-semibold text-foreground">5. Data Sharing</h3>
@@ -72,7 +71,7 @@ export default function PrivacyPolicyPage() {
 
           <h3 className="text-lg font-semibold text-foreground">6. Your Rights</h3>
           <p>
-            Under POPIA and GDPR, you have the right to: Access and download your personal data; Request corrections or deletion; Withdraw consent or delete your account; Request a copy of all data stored about you. You can exercise these rights by emailing dulusdatadynamics@gmail.com.
+            Under POPIA and GDPR, you have the right to: Access and download your personal data; Request corrections or deletion; Withdraw consent or delete your account; Request a copy of all data stored about you.
           </p>
           
           <h3 className="text-lg font-semibold text-foreground">7. Data Retention</h3>
@@ -82,22 +81,22 @@ export default function PrivacyPolicyPage() {
 
           <h3 className="text-lg font-semibold text-foreground">8. Cookies</h3>
           <p>
-            DBM uses cookies to improve user experience, analytics, and security. You can disable cookies in your browser settings, but some features may not work properly.
+            KREST uses cookies to improve user experience, analytics, and security. You can disable cookies in your browser settings, but some features may not work properly.
           </p>
 
           <h3 className="text-lg font-semibold text-foreground">9. Third-Party Services</h3>
           <p>
-            DBM may integrate with third-party apps (e.g., Google, QuickBooks, Notify). Their use is subject to their own privacy policies. We recommend reviewing those before enabling integrations.
+            KREST may integrate with third-party apps. Their use is subject to their own privacy policies. We recommend reviewing those before enabling integrations.
           </p>
 
           <h3 className="text-lg font-semibold text-foreground">10. Changes to This Policy</h3>
           <p>
-            We may update this Privacy Policy periodically. Changes will be posted in-app or on our website. Your continued use of DBM after updates means you accept the revised Policy.
+            We may update this Privacy Policy periodically. Changes will be posted in-app or on our website. Your continued use of KREST after updates means you accept the revised Policy.
           </p>
 
           <h3 className="text-lg font-semibold text-foreground">11. Contact Us</h3>
           <p>
-            For any questions about this Policy, please contact us at: <a href="mailto:dulusdatadynamics@gmail.com" className="text-primary hover:underline">dulusdatadynamics@gmail.com</a>
+            For any questions about this Policy, please contact us at: <a href="mailto:support@krest.co.za" className="text-primary hover:underline">support@krest.co.za</a>
           </p>
         </CardContent>
         <CardFooter>

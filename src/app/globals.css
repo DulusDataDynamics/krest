@@ -9,69 +9,69 @@ body {
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 224 71.4% 4.1%;
+    --foreground: 217 33% 17%;
     --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
+    --card-foreground: 217 33% 17%;
     --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --popover-foreground: 217 33% 17%;
+    --primary: 199 58% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 15% 95%;
+    --secondary-foreground: 217 33% 17%;
+    --muted: 215 15% 95%;
+    --muted-foreground: 215 15% 45%;
+    --accent: 199 58% 95%;
+    --accent-foreground: 199 58% 30%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-    --chart-1: 217 91% 60%;
-    --chart-2: 258 91% 60%;
-    --chart-3: 163 49% 51%;
-    --chart-4: 25 84% 60%;
-    --chart-5: 0 84% 60%;
+    --border: 215 15% 90%;
+    --input: 215 15% 90%;
+    --ring: 199 58% 58%;
+    --chart-1: 199 58% 58%;
+    --chart-2: 217 33% 17%;
+    --chart-3: 215 15% 45%;
+    --chart-4: 199 58% 85%;
+    --chart-5: 215 15% 70%;
     --radius: 0.5rem;
 
-    --sidebar-background: 224 71.4% 4.1%;
-    --sidebar-foreground: 210 20% 90.9%;
-    --sidebar-primary: 217 91% 60%;
-    --sidebar-primary-foreground: 210 20% 98%;
-    --sidebar-accent: 217 91% 60%;
-    --sidebar-accent-foreground: 210 20% 98%;
-    --sidebar-border: 210 5% 23%;
-    --sidebar-ring: 217 91% 60%;
+    --sidebar-background: 217 33% 17%;
+    --sidebar-foreground: 215 15% 95%;
+    --sidebar-primary: 199 58% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 199 58% 25%;
+    --sidebar-accent-foreground: 215 15% 95%;
+    --sidebar-border: 217 33% 25%;
+    --sidebar-ring: 199 58% 58%;
   }
   .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 215 28% 17%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 215 28% 17%;
-    --muted-foreground: 218 11% 65%;
-    --accent: 215 28% 17%;
-    --accent-foreground: 210 20% 98%;
+    --background: 217 33% 12%;
+    --foreground: 215 15% 95%;
+    --card: 217 33% 14%;
+    --card-foreground: 215 15% 95%;
+    --popover: 217 33% 12%;
+    --popover-foreground: 215 15% 95%;
+    --primary: 199 58% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 33% 20%;
+    --secondary-foreground: 215 15% 95%;
+    --muted: 217 33% 20%;
+    --muted-foreground: 215 15% 65%;
+    --accent: 199 58% 20%;
+    --accent-foreground: 199 58% 90%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
-    --border: 215 28% 17%;
-    --input: 215 28% 17%;
-    --ring: 217 91% 60%;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 199 58% 58%;
     
-    --sidebar-background: 224 71.4% 4.1%;
-    --sidebar-foreground: 210 20% 98%;
-    --sidebar-primary: 217 91% 60%;
-    --sidebar-primary-foreground: 210 20% 98%;
-    --sidebar-accent: 215 28% 17%;
-    --sidebar-accent-foreground: 210 20% 98%;
-    --sidebar-border: 215 28% 17%;
-    --sidebar-ring: 217 91% 60%;
+    --sidebar-background: 217 33% 10%;
+    --sidebar-foreground: 215 15% 95%;
+    --sidebar-primary: 199 58% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 199 58% 20%;
+    --sidebar-accent-foreground: 215 15% 95%;
+    --sidebar-border: 217 33% 20%;
+    --sidebar-ring: 199 58% 58%;
   }
 }
 
@@ -107,13 +107,11 @@ body {
     display: none !important;
   }
 
-  /* Prevent row splitting */
   tr {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
 
-  /* Ensure totals and banking details stay together */
   .footer-section, 
   .banking-details-section,
   .totals-section {
@@ -122,7 +120,6 @@ body {
     display: block !important;
   }
 
-  /* Reset layout constraints for print */
   .flex, .grid {
     display: block !important;
   }

@@ -43,7 +43,7 @@ const generateRevenueInsightsPrompt = ai.definePrompt({
   name: 'generateRevenueInsightsPrompt',
   input: {schema: GenerateRevenueInsightsInputSchema},
   output: {schema: GenerateRevenueInsightsOutputSchema},
-  prompt: `You are an AI financial analyst for a business management system called Dulus Business Manager (DBM).
+  prompt: `You are an AI financial analyst for a business management system called KREST.
 Analyze the following sales data and produce clear, actionable insights.
 
 DATA:

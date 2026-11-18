@@ -155,7 +155,7 @@ export default function LandingPage() {
                         </Card>
                     ))}
                 </div>
-                <p className="mt-12 text-xl font-semibold">Dulus Business Manager fixes all of this in one place.</p>
+                <p className="mt-12 text-xl font-semibold">KREST fixes all of this in one place.</p>
             </div>
         </section>
 
@@ -165,7 +165,7 @@ export default function LandingPage() {
                 <div className="text-center">
                     <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Everything Your Business Needs in One Place</h2>
                     <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-                       DBM is packed with features designed to save you time and give you a clear view of your business health.
+                       KREST is packed with features designed to save you time and give you a clear view of your business health.
                     </p>
                 </div>
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
@@ -214,7 +214,7 @@ export default function LandingPage() {
                 <Badge variant="outline" className="mb-4 py-1 px-3 rounded-full text-primary border-primary">Your Secret Weapon</Badge>
                 <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Built with AI to Save You Time</h2>
                 <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-                    DBM uses the latest AI technology to automate tasks and provide you with powerful, actionable insights, making your business smarter.
+                    KREST uses the latest AI technology to automate tasks and provide you with powerful, actionable insights, making your business smarter.
                 </p>
                 <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
                     {aiFeatures.map((feature) => (
@@ -249,7 +249,7 @@ export default function LandingPage() {
         <section className="py-20 md:py-28">
              <div className="container mx-auto max-w-3xl px-4 md:px-6 text-center">
                 <blockquote className="text-xl italic md:text-2xl text-foreground">
-                    “DBM made managing my invoices so much easier and saved me hours every week. I finally feel in control of my business finances.”
+                    “KREST made managing my invoices so much easier and saved me hours every week. I finally feel in control of my business finances.”
                 </blockquote>
                 <p className="mt-6 font-semibold">- AKR Freight</p>
              </div>
@@ -313,7 +313,7 @@ export default function LandingPage() {
                     Start Managing Your Business Smarter Today
                 </h2>
                 <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-                    Join hundreds of small businesses who have taken control of their finances and operations with Dulus Business Manager.
+                    Join hundreds of small businesses who have taken control of their finances and operations with KREST.
                 </p>
                 <div className="mt-8">
                     <Button size="lg" asChild>
@@ -328,7 +328,7 @@ export default function LandingPage() {
         <div className="container mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-8 sm:flex-row md:px-6">
             <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
                 <Logo />
-                <p className="mt-2 text-sm text-muted-foreground">&copy; {new Date().getFullYear()} Dulus Data Dynamics. All rights reserved.</p>
+                <p className="mt-2 text-sm text-muted-foreground">&copy; {new Date().getFullYear()} KREST Business Solutions. All rights reserved.</p>
             </div>
             <div className="flex flex-col items-center gap-4 sm:items-end">
               <nav className="flex gap-4 sm:gap-6">

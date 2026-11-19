@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'KREST Business Manager',
   description: 'Your all-in-one solution for managing your business.',
   icons: {
-    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='10' fill='%2363b3ed' /><text x='50' y='50' dominant-baseline='central' text-anchor='middle' font-family='sans-serif' font-size='50' font-weight='bold' fill='%23ffffff'>KR</text></svg>",
+    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='10' fill='%23cd7f32' /><text x='50' y='50' dominant-baseline='central' text-anchor='middle' font-family='sans-serif' font-size='50' font-weight='bold' fill='%23ffffff'>KR</text></svg>",
   },
 };
 

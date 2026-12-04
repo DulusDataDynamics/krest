@@ -15,7 +15,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, Package, Layers } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -96,68 +96,100 @@ export default function LoadsPage() {
   
   return (
     <>
-      <Card>
-        <CardHeader>
-          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <CardTitle>Loads</CardTitle>
-              <CardDescription>Manage your business loads and services.</CardDescription>
-            </div>
-            <Button size="sm" onClick={handleAddLoad} disabled={loading || !db || !user}>
-              <PlusCircle className="mr-2 h-4 w-4" />
-              Add Load
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent>
-          {loading ? (
-              <div className="space-y-2">
-                {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-12 w-full" />)}
+      <div className="space-y-6">
+        <div className="flex flex-col gap-2">
+          <h1 className="text-3xl font-black uppercase tracking-tighter text-foreground">Loads & Cargo</h1>
+          <p className="text-muted-foreground">Master your business inventory and shipping items.</p>
+        </div>
+
+        <Card className="border-none shadow-xl bg-card/50 backdrop-blur-sm">
+          <CardHeader>
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-primary/10 rounded-lg">
+                  <Package className="h-6 w-6 text-primary" />
+                </div>
+                <div>
+                  <CardTitle>Inventory Assets</CardTitle>
+                  <CardDescription>View and manage all registered cargo items.</CardDescription>
+                </div>
               </div>
-            ) : (
-          <ScrollArea className="h-[calc(100vh-22rem)]">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="hidden sm:table-cell">SKU</TableHead>
-                  <TableHead>Name</TableHead>
-                  <TableHead className="hidden md:table-cell">Category</TableHead>
-                  <TableHead className="text-right">Price</TableHead>
-                  <TableHead>
-                    <span className="sr-only">Actions</span>
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {loads.map((load) => (
-                  <TableRow key={load.id}>
-                    <TableCell className="hidden sm:table-cell font-mono text-xs">{load.sku}</TableCell>
-                    <TableCell className="font-medium">{load.name}</TableCell>
-                    <TableCell className="hidden md:table-cell"><Badge variant="outline">{load.category}</Badge></TableCell>
-                    <TableCell className="text-right">R{load.price.toLocaleString()}</TableCell>
-                    <TableCell>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button aria-haspopup="true" size="icon" variant="ghost">
-                            <MoreHorizontal className="h-4 w-4" />
-                            <span className="sr-only">Toggle menu</span>
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                          <DropdownMenuItem onClick={() => handleEditLoad(load)}>Edit</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleDeleteLoad(load)} className="text-red-500">Delete</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
+              <Button onClick={handleAddLoad} disabled={loading || !db || !user} className="shadow-lg shadow-primary/20">
+                <PlusCircle className="mr-2 h-4 w-4" />
+                New Load Item
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent>
+            {loading ? (
+                <div className="space-y-4">
+                  {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-16 w-full rounded-xl" />)}
+                </div>
+              ) : (
+            <ScrollArea className="h-[calc(100vh-22rem)] rounded-xl border bg-background/50">
+              <Table>
+                <TableHeader className="bg-muted/30">
+                  <TableRow>
+                    <TableHead className="w-[150px] font-bold">SKU</TableHead>
+                    <TableHead className="font-bold">Item Name</TableHead>
+                    <TableHead className="hidden md:table-cell font-bold">Category</TableHead>
+                    <TableHead className="text-right font-bold">Market Value</TableHead>
+                    <TableHead className="w-[80px]">
+                      <span className="sr-only">Actions</span>
+                    </TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </ScrollArea>
-          )}
-        </CardContent>
-      </Card>
+                </TableHeader>
+                <TableBody>
+                  {loads.length > 0 ? (
+                    loads.map((load) => (
+                      <TableRow key={load.id} className="group transition-colors hover:bg-primary/5">
+                        <TableCell className="font-mono text-xs text-primary font-bold">{load.sku}</TableCell>
+                        <TableCell>
+                          <div className="flex flex-col">
+                            <span className="font-bold text-foreground">{load.name}</span>
+                            <span className="text-[10px] text-muted-foreground uppercase tracking-widest md:hidden">{load.category}</span>
+                          </div>
+                        </TableCell>
+                        <TableCell className="hidden md:table-cell">
+                          <Badge variant="outline" className="bg-background group-hover:bg-primary/10 transition-colors">
+                            <Layers className="mr-1.5 h-3 w-3" />
+                            {load.category}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <span className="text-lg font-black text-foreground">R {load.price.toLocaleString()}</span>
+                        </TableCell>
+                        <TableCell>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button aria-haspopup="true" size="icon" variant="ghost" className="hover:bg-primary/20">
+                                <MoreHorizontal className="h-4 w-4" />
+                                <span className="sr-only">Toggle menu</span>
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" className="w-48">
+                              <DropdownMenuLabel>Manage Load</DropdownMenuLabel>
+                              <DropdownMenuItem onClick={() => handleEditLoad(load)}>Edit Details</DropdownMenuItem>
+                              <DropdownMenuItem onClick={() => handleDeleteLoad(load)} className="text-destructive font-bold">Delete Item</DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={5} className="h-32 text-center text-muted-foreground">
+                        No load items found. Start by adding a new one.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </ScrollArea>
+            )}
+          </CardContent>
+        </Card>
+      </div>
       
       {db && user?.uid && (
         <LoadForm 
@@ -170,17 +202,17 @@ export default function LoadsPage() {
       )}
 
       <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-2xl">
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the load: 
-              <strong className="text-foreground"> {loadToDelete?.name}</strong>.
+            <AlertDialogTitle className="text-2xl font-black text-destructive">Wait a second!</AlertDialogTitle>
+            <AlertDialogDescription className="text-lg">
+              Are you sure you want to permanently delete <strong className="text-foreground">{loadToDelete?.name}</strong>? 
+              This action is final.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmDelete} className="bg-destructive hover:bg-destructive/80">Delete</AlertDialogAction>
+          <AlertDialogFooter className="gap-2">
+            <AlertDialogCancel className="rounded-xl border-2">Keep Item</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete} className="bg-destructive hover:bg-destructive/90 rounded-xl px-8">Delete Forever</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

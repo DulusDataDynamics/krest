@@ -15,7 +15,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle, MessageSquare, Search } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, MessageSquare, Search, Phone, Mail } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -124,83 +124,114 @@ export default function ClientsPage() {
   
   return (
     <>
-      <Card>
-        <CardHeader>
-          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <CardTitle>Clients</CardTitle>
-              <CardDescription>Manage your clients and view their details.</CardDescription>
-            </div>
-            <div className="flex w-full items-center gap-2 sm:w-auto">
-              <div className="relative flex-1 sm:flex-initial">
+      <div className="flex flex-col gap-6">
+        <div className="flex items-center justify-between">
+           <h1 className="text-3xl font-black uppercase tracking-tighter text-foreground">Client Registry</h1>
+           <Button size="sm" onClick={handleAddClient} disabled={loading || !db || !user} className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20">
+              <PlusCircle className="mr-2 h-4 w-4" />
+              Register Client
+            </Button>
+        </div>
+
+        <Card className="border-none shadow-xl bg-card/50 backdrop-blur-sm">
+          <CardHeader>
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <CardTitle>Active Contacts</CardTitle>
+                <CardDescription>Manage your business network and communications.</CardDescription>
+              </div>
+              <div className="relative w-full sm:w-72">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input
                   type="search"
-                  placeholder="Search clients..."
-                  className="w-full rounded-lg bg-background pl-8 sm:w-[200px] lg:w-[300px]"
+                  placeholder="Filter clients..."
+                  className="rounded-xl bg-background/50 pl-8 focus:ring-primary"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
-              <Button size="sm" onClick={handleAddClient} disabled={loading || !db || !user}>
-                <PlusCircle className="mr-2 h-4 w-4" />
-                Add Client
-              </Button>
             </div>
-          </div>
-        </CardHeader>
-        <CardContent>
-           {loading ? (
-            <div className="space-y-2">
-              {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-12 w-full" />)}
-            </div>
-          ) : (
-          <ScrollArea className="h-[calc(100vh-22rem)]">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead className="hidden md:table-cell">Email</TableHead>
-                  <TableHead className="hidden sm:table-cell">Phone</TableHead>
-                  <TableHead>
-                    <span className="sr-only">Actions</span>
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredClients.map((client) => (
-                  <TableRow key={client.id}>
-                    <TableCell className="font-medium">{client.name}</TableCell>
-                    <TableCell className="hidden md:table-cell">{client.email}</TableCell>
-                    <TableCell className="hidden sm:table-cell">{client.phone}</TableCell>
-                    <TableCell>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button aria-haspopup="true" size="icon" variant="ghost">
-                            <MoreHorizontal className="h-4 w-4" />
-                            <span className="sr-only">Toggle menu</span>
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                          <DropdownMenuItem onClick={() => handleEditClient(client)}>Edit</DropdownMenuItem>
-                           <DropdownMenuItem onClick={() => handleSendMessage(client)}>
-                            <MessageSquare className="mr-2 h-4 w-4" />
-                            Message on WhatsApp
-                          </DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem onClick={() => handleDeleteClient(client)} className="text-red-500">Delete</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
+          </CardHeader>
+          <CardContent>
+             {loading ? (
+              <div className="space-y-4">
+                {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-16 w-full rounded-xl" />)}
+              </div>
+            ) : (
+            <ScrollArea className="h-[calc(100vh-22rem)] rounded-xl border bg-background/50">
+              <Table>
+                <TableHeader className="bg-muted/30">
+                  <TableRow>
+                    <TableHead className="font-bold">Client Identity</TableHead>
+                    <TableHead className="hidden md:table-cell font-bold text-center">Messaging</TableHead>
+                    <TableHead className="hidden sm:table-cell font-bold">Contact Info</TableHead>
+                    <TableHead className="w-[80px]">
+                      <span className="sr-only">Actions</span>
+                    </TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </ScrollArea>
-          )}
-        </CardContent>
-      </Card>
+                </TableHeader>
+                <TableBody>
+                  {filteredClients.map((client) => (
+                    <TableRow key={client.id} className="group">
+                      <TableCell>
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary font-black uppercase shadow-inner">
+                            {client.name.substring(0, 2)}
+                          </div>
+                          <span className="font-black text-foreground text-lg uppercase tracking-tight">{client.name}</span>
+                        </div>
+                      </TableCell>
+                      <TableCell className="hidden md:table-cell text-center">
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          className="text-primary hover:bg-primary/10 rounded-full"
+                          onClick={() => handleSendMessage(client)}
+                        >
+                          <MessageSquare className="mr-2 h-4 w-4" />
+                          Chat
+                        </Button>
+                      </TableCell>
+                      <TableCell className="hidden sm:table-cell">
+                        <div className="flex flex-col gap-1">
+                          <div className="flex items-center text-sm text-muted-foreground">
+                            <Mail className="mr-2 h-3 w-3" />
+                            {client.email}
+                          </div>
+                          <div className="flex items-center text-sm text-muted-foreground font-mono">
+                            <Phone className="mr-2 h-3 w-3" />
+                            {client.phone}
+                          </div>
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button aria-haspopup="true" size="icon" variant="ghost">
+                              <MoreHorizontal className="h-4 w-4" />
+                              <span className="sr-only">Toggle menu</span>
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                            <DropdownMenuItem onClick={() => handleEditClient(client)}>Update Profile</DropdownMenuItem>
+                             <DropdownMenuItem onClick={() => handleSendMessage(client)}>
+                              Open WhatsApp
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem onClick={() => handleDeleteClient(client)} className="text-destructive font-bold">Remove Client</DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </ScrollArea>
+            )}
+          </CardContent>
+        </Card>
+      </div>
       
       {db && user?.uid && (
         <ClientForm 
@@ -213,17 +244,17 @@ export default function ClientsPage() {
       )}
 
       <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-2xl">
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the client
-              <strong className="text-foreground"> {clientToDelete?.name}</strong>.
+            <AlertDialogTitle className="text-2xl font-black text-destructive">Confirm Removal</AlertDialogTitle>
+            <AlertDialogDescription className="text-lg">
+              Removing <strong className="text-foreground">{clientToDelete?.name}</strong> will delete their history. 
+              This cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmDelete} className="bg-destructive hover:bg-destructive/80">Delete</AlertDialogAction>
+            <AlertDialogCancel className="rounded-xl border-2">Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete} className="bg-destructive hover:bg-destructive/90 rounded-xl px-8">Delete Client</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

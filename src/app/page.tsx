@@ -439,7 +439,7 @@ export default function LandingPage() {
                   <a href="https://youtube.com/@krestbm?si=51Y0o2mA3icE3_pP" target="_blank" rel="noopener noreferrer" className="h-12 w-12 rounded-full border border-secondary-foreground/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300">
                       <Youtube className="h-5 w-5" />
                   </a>
-                  <a href="https://www.instagram.com/dbm_sa?igsh=b2tpamVtNTg4Nmtk" target="_blank" rel="noopener noreferrer" className="h-12 w-12 rounded-full border border-secondary-foreground/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300">
+                  <a href="https://www.instagram.com/krestbm?avpt=azhmaDU0cG9sNHoy" target="_blank" rel="noopener noreferrer" className="h-12 w-12 rounded-full border border-secondary-foreground/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300">
                       <Instagram className="h-5 w-5" />
                   </a>
                   <a href="#" className="h-12 w-12 rounded-full border border-secondary-foreground/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300">

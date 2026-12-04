@@ -2,7 +2,23 @@
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/logo';
 import Link from 'next/link';
-import { ArrowRight, Check, LayoutDashboard, UsersRound, FileText, TrendingUp, Bot, Sparkles, FilePieChart, X, Youtube, Instagram } from 'lucide-react';
+import { 
+  ArrowRight, 
+  Check, 
+  LayoutDashboard, 
+  UsersRound, 
+  FileText, 
+  TrendingUp, 
+  Bot, 
+  Sparkles, 
+  FilePieChart, 
+  X, 
+  Youtube, 
+  Instagram,
+  ShieldCheck,
+  Zap,
+  Globe
+} from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
@@ -12,14 +28,14 @@ const problems = [
     { icon: X, text: "Sales written in notebooks" },
     { icon: X, text: "No idea how much profit you're making" },
     { icon: X, text: "Clients aren't organized" },
-    { icon: X, text: "End of the month is a stressful nightmare" },
+    { icon: X, text: "End of the month stress" },
 ];
 
 const solutionFeatures = [
     {
         icon: FileText,
         title: 'Smart Invoicing',
-        description: 'Create and send professional invoices in seconds, and get paid faster.',
+        description: 'Create and send professional invoices in seconds. Get paid via one-click links.',
     },
     {
         icon: LayoutDashboard,
@@ -93,21 +109,21 @@ const faqItems = [
 
 export default function LandingPage() {
   return (
-    <div className="flex min-h-dvh flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-sm">
-        <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6">
+    <div className="flex min-h-dvh flex-col bg-background text-foreground selection:bg-primary selection:text-primary-foreground">
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-md">
+        <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-4 md:px-6">
           <Logo />
-          <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
-             <Link href="#solution" className="text-muted-foreground transition-colors hover:text-foreground">Solution</Link>
-             <Link href="#pricing" className="text-muted-foreground transition-colors hover:text-foreground">Pricing</Link>
-             <Link href="#faq" className="text-muted-foreground transition-colors hover:text-foreground">FAQ</Link>
+          <nav className="hidden items-center gap-8 text-sm font-bold uppercase tracking-widest md:flex">
+             <Link href="#solution" className="text-muted-foreground transition-colors hover:text-primary">Solution</Link>
+             <Link href="#pricing" className="text-muted-foreground transition-colors hover:text-primary">Pricing</Link>
+             <Link href="#faq" className="text-muted-foreground transition-colors hover:text-primary">FAQ</Link>
           </nav>
           <div className="flex items-center gap-4">
-            <Button variant="ghost" asChild>
+            <Button variant="ghost" className="font-bold uppercase tracking-wider" asChild>
                 <Link href="/login">Login</Link>
             </Button>
-            <Button asChild>
-              <Link href="/signup">Sign Up <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            <Button className="rounded-full px-6 font-black uppercase shadow-xl shadow-primary/20" asChild>
+              <Link href="/signup">Free Trial</Link>
             </Button>
           </div>
         </div>
@@ -115,93 +131,123 @@ export default function LandingPage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative border-b py-20 md:py-32">
-             <div className="container mx-auto max-w-7xl px-4 md:px-6 text-center">
-                <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
-                    Run Your Entire Business in One Simple Dashboard
+        <section className="relative overflow-hidden border-b bg-secondary py-24 md:py-40">
+             <div className="container relative z-10 mx-auto max-w-7xl px-4 text-center md:px-6">
+                <Badge variant="outline" className="mb-6 border-primary/50 py-1.5 px-4 text-primary bg-primary/5 animate-pulse rounded-full">
+                  Now with AI Insights
+                </Badge>
+                <h1 className="text-5xl font-black uppercase leading-[1.1] tracking-tighter sm:text-6xl md:text-7xl lg:text-8xl text-secondary-foreground">
+                    Business <span className="text-primary italic">Management</span> <br className="hidden md:block" /> Made simple.
                 </h1>
-                <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground md:text-xl">
-                    Manage invoices, clients, sales, and business performance in one place — built for small businesses.
+                <p className="mx-auto mt-8 max-w-2xl text-lg font-medium text-secondary-foreground/70 md:text-xl leading-relaxed">
+                    KREST replaces your messy notebooks and scattered spreadsheets with one professional dashboard. Built for small businesses that mean business.
                 </p>
-                <div className="mt-8 flex justify-center gap-4">
-                    <Button size="lg" asChild>
-                        <Link href="/signup">Start Your 1-Month Free Trial</Link>
+                <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                    <Button size="lg" className="h-14 rounded-full px-10 text-lg font-black uppercase tracking-tight shadow-2xl" asChild>
+                        <Link href="/signup">Start Free Trial <ArrowRight className="ml-2 h-5 w-5" /></Link>
                     </Button>
+                    <p className="text-sm font-bold uppercase tracking-widest text-secondary-foreground/40">
+                      No Credit Card Required
+                    </p>
                 </div>
             </div>
-             <div
-                className="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem] dark:bg-background dark:bg-[linear-gradient(to_right,hsl(var(--border)),transparent_1px),linear-gradient(to_bottom,hsl(var(--border)),transparent_1px)]">
-                <div
-                    className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_500px_at_50%_200px,hsl(var(--primary)/0.1),transparent)] dark:bg-[radial-gradient(circle_500px_at_50%_200px,hsl(var(--primary)/0.05),transparent)]"></div>
-            </div>
+             
+             {/* Decorative Elements */}
+             <div className="absolute left-0 top-0 h-full w-full opacity-10 [mask-image:radial-gradient(ellipse_at_center,black,transparent)] pointer-events-none">
+                <div className="absolute inset-0 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+             </div>
+             <div className="absolute -left-20 top-20 h-64 w-64 rounded-full bg-primary/20 blur-[120px] pointer-events-none"></div>
+             <div className="absolute -right-20 bottom-20 h-96 w-96 rounded-full bg-primary/10 blur-[150px] pointer-events-none"></div>
         </section>
         
         {/* Problem Section */}
-        <section id="problem" className="py-20 md:py-28 bg-muted/40 border-b">
-            <div className="container mx-auto max-w-4xl px-4 md:px-6 text-center">
-                <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Running a Business Shouldn't Be This Messy</h2>
-                <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-                    If you're juggling notebooks, spreadsheets, and messages just to keep track of everything, you're not alone.
-                </p>
-                <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-left">
-                    {problems.map((problem) => (
-                        <Card key={problem.text} className="p-4 bg-background/50">
-                            <div className="flex items-center gap-3">
-                                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-                                    <problem.icon className="h-4 w-4" />
+        <section id="problem" className="py-24 md:py-32">
+            <div className="container mx-auto max-w-7xl px-4 md:px-6">
+                <div className="grid gap-12 lg:grid-cols-2 items-center">
+                  <div>
+                    <h2 className="text-4xl font-black uppercase tracking-tighter sm:text-5xl">Is your business <br /><span className="text-primary">Running You?</span></h2>
+                    <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+                        Most small business owners spend 40% of their time on admin. Notebooks get lost, messages are forgotten, and invoices go unpaid. KREST is the solution to the chaos.
+                    </p>
+                    <div className="mt-10 space-y-4">
+                        {problems.map((problem) => (
+                            <div key={problem.text} className="flex items-center gap-4 group">
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive group-hover:scale-110 transition-transform">
+                                    <problem.icon className="h-5 w-5" />
                                 </div>
-                                <span className="font-medium">{problem.text}</span>
+                                <span className="text-lg font-bold uppercase tracking-tight">{problem.text}</span>
                             </div>
-                        </Card>
-                    ))}
+                        ))}
+                    </div>
+                  </div>
+                  <div className="relative">
+                    <div className="aspect-square rounded-3xl bg-muted p-8 flex items-center justify-center overflow-hidden border shadow-2xl">
+                        <div className="space-y-6 w-full">
+                            {[1, 2, 3].map(i => (
+                                <div key={i} className="h-20 rounded-2xl bg-background border p-4 flex items-center justify-between opacity-40 group hover:opacity-100 transition-opacity">
+                                    <div className="flex items-center gap-4">
+                                        <div className="h-10 w-10 rounded-full bg-primary/10" />
+                                        <div className="space-y-2">
+                                            <div className="h-3 w-32 bg-muted rounded" />
+                                            <div className="h-2 w-20 bg-muted rounded" />
+                                        </div>
+                                    </div>
+                                    <div className="h-8 w-24 bg-primary/20 rounded-full" />
+                                </div>
+                            ))}
+                            <div className="absolute inset-0 flex items-center justify-center bg-background/60 backdrop-blur-sm">
+                                <div className="text-center px-6">
+                                    <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-primary-foreground mb-4 shadow-xl">
+                                        <Zap className="h-8 w-8 fill-current" />
+                                    </div>
+                                    <h3 className="text-2xl font-black uppercase">Automate the boring stuff</h3>
+                                    <p className="text-muted-foreground mt-2">Get back to doing what you love.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                  </div>
                 </div>
-                <p className="mt-12 text-xl font-semibold">KREST fixes all of this in one place.</p>
             </div>
         </section>
 
         {/* Solution Section */}
-        <section id="solution" className="py-20 md:py-28">
+        <section id="solution" className="py-24 md:py-32 bg-secondary text-secondary-foreground">
             <div className="container mx-auto max-w-7xl px-4 md:px-6">
-                <div className="text-center">
-                    <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Everything Your Business Needs in One Place</h2>
-                    <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-                       KREST is packed with features designed to save you time and give you a clear view of your business health.
-                    </p>
+                <div className="flex flex-col items-center text-center mb-20">
+                    <span className="font-black uppercase tracking-[0.3em] text-primary mb-4">Core Platform</span>
+                    <h2 className="text-4xl font-black uppercase tracking-tighter sm:text-6xl">Built for <span className="italic">Performance</span></h2>
                 </div>
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {solutionFeatures.map((feature) => (
-                        <div key={feature.title}>
-                            <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10 text-primary mb-4">
-                                <feature.icon className="w-6 h-6" />
-                            </div>
-                            <h3 className="text-xl font-bold">{feature.title}</h3>
-                            <p className="mt-2 text-muted-foreground">{feature.description}</p>
-                        </div>
+                        <Card key={feature.title} className="border-none bg-background/5 backdrop-blur-sm group hover:bg-background/10 transition-all duration-300">
+                            <CardContent className="p-8">
+                                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 text-primary mb-6 group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-500">
+                                    <feature.icon className="w-7 h-7" />
+                                </div>
+                                <h3 className="text-xl font-black uppercase tracking-tight mb-3">{feature.title}</h3>
+                                <p className="text-secondary-foreground/60 leading-relaxed font-medium">{feature.description}</p>
+                            </CardContent>
+                        </Card>
                     ))}
                 </div>
             </div>
         </section>
 
         {/* How It Works Section */}
-        <section id="how-it-works" className="py-20 md:py-28  bg-muted/40 border-y">
+        <section id="how-it-works" className="py-24 md:py-32">
             <div className="container mx-auto max-w-7xl px-4 md:px-6">
-                <div className="text-center">
-                    <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Get Started in Minutes</h2>
-                    <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-                        From signup to sending your first invoice in under 5 minutes. It's that simple.
-                    </p>
-                </div>
-                 <div className="relative mt-16 grid gap-16 md:gap-8 md:grid-cols-3">
-                    <div className="absolute top-1/2 left-0 w-full h-px bg-border/50 hidden md:block" />
+                <div className="grid lg:grid-cols-3 gap-16">
                     {howItWorksSteps.map((step) => (
-                        <div key={step.number} className="relative text-center p-6 bg-background rounded-lg border shadow-sm">
-                             <div className="absolute -top-6 left-1/2 -translate-x-1/2">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary bg-background font-bold text-primary">
-                                    {step.number}
-                                </div>
+                        <div key={step.number} className="relative">
+                            <div className="text-8xl font-black text-primary/5 absolute -top-10 -left-6 pointer-events-none select-none">
+                                {step.number}
                             </div>
-                            <h3 className="mt-8 text-xl font-bold">{step.title}</h3>
-                            <p className="mt-2 text-muted-foreground">{step.description}</p>
+                            <div className="relative z-10">
+                                <div className="h-1 w-12 bg-primary mb-6" />
+                                <h3 className="text-2xl font-black uppercase tracking-tight mb-4">{step.title}</h3>
+                                <p className="text-muted-foreground text-lg leading-relaxed">{step.description}</p>
+                            </div>
                         </div>
                     ))}
                 </div>
@@ -209,95 +255,141 @@ export default function LandingPage() {
         </section>
 
         {/* AI Feature Section */}
-        <section id="ai-features" className="py-20 md:py-28">
-            <div className="container mx-auto max-w-4xl px-4 md:px-6 text-center">
-                <Badge variant="outline" className="mb-4 py-1 px-3 rounded-full text-primary border-primary">Your Secret Weapon</Badge>
-                <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Built with AI to Save You Time</h2>
-                <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-                    KREST uses the latest AI technology to automate tasks and provide you with powerful, actionable insights, making your business smarter.
-                </p>
-                <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
-                    {aiFeatures.map((feature) => (
-                        <Card key={feature.title} className="p-6 text-center bg-card">
-                            <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10 text-primary mb-4">
-                                <feature.icon className="w-6 h-6" />
+        <section id="ai-features" className="py-24 md:py-32 bg-primary text-primary-foreground overflow-hidden relative">
+            <div className="container relative z-10 mx-auto max-w-7xl px-4 md:px-6">
+                <div className="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 className="text-4xl font-black uppercase tracking-tighter sm:text-6xl mb-8">The Smartest <br />Assistant You'll <br />Ever Hire.</h2>
+                        <div className="space-y-8 mt-12">
+                            {aiFeatures.map((feature) => (
+                                <div key={feature.title} className="flex gap-6 group">
+                                    <div className="h-12 w-12 shrink-0 rounded-xl bg-white/10 flex items-center justify-center group-hover:bg-white text-white group-hover:text-primary transition-all duration-300">
+                                        <feature.icon className="h-6 w-6" />
+                                    </div>
+                                    <div>
+                                        <h3 className="text-xl font-black uppercase tracking-tight mb-1">{feature.title}</h3>
+                                        <p className="text-primary-foreground/70 text-lg leading-snug">{feature.description}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    <div className="relative hidden lg:block">
+                        <div className="absolute inset-0 bg-white/5 rounded-full blur-[100px] scale-150" />
+                        <div className="bg-white/10 backdrop-blur-md rounded-[3rem] p-12 border border-white/20 shadow-2xl relative z-10">
+                            <div className="space-y-4">
+                                <div className="h-10 w-3/4 bg-white/20 rounded-lg animate-pulse" />
+                                <div className="h-4 w-1/2 bg-white/10 rounded-lg" />
+                                <div className="grid grid-cols-2 gap-4 pt-8">
+                                    <div className="h-32 bg-white/20 rounded-2xl" />
+                                    <div className="h-32 bg-white/10 rounded-2xl" />
+                                </div>
+                                <div className="pt-8 flex justify-center">
+                                    <div className="h-12 w-48 bg-primary-foreground text-primary rounded-full flex items-center justify-center font-black uppercase text-xs tracking-widest shadow-xl">
+                                        Generating Insights...
+                                    </div>
+                                </div>
                             </div>
-                            <h3 className="font-bold">{feature.title}</h3>
-                            <p className="text-sm text-muted-foreground mt-1">{feature.description}</p>
-                        </Card>
-                    ))}
+                        </div>
+                    </div>
                 </div>
             </div>
+            
+            {/* Background Accent */}
+            <div className="absolute right-0 top-0 h-full w-1/2 bg-white/5 skew-x-[-15deg] transform translate-x-1/2" />
         </section>
         
+        {/* Social Proof / Quote */}
+        <section className="py-24 md:py-32 border-b">
+             <div className="container mx-auto max-w-4xl px-4 md:px-6 text-center">
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary mb-8">
+                    <Sparkles className="h-6 w-6 fill-current" />
+                </div>
+                <blockquote className="text-3xl font-black uppercase tracking-tighter italic md:text-5xl text-foreground leading-[1.1]">
+                    “KREST finally made me feel like the boss of my business again. No more lost receipts or missing totals.”
+                </blockquote>
+                <div className="mt-10 flex items-center justify-center gap-4">
+                    <div className="h-px w-8 bg-border" />
+                    <p className="font-black uppercase tracking-[0.2em] text-primary">AKR Freight Systems</p>
+                    <div className="h-px w-8 bg-border" />
+                </div>
+             </div>
+        </section>
+
         {/* Who It's For Section */}
-        <section id="who-its-for" className="py-20 md:py-28 bg-muted/40 border-y">
-            <div className="container mx-auto max-w-4xl px-4 md:px-6 text-center">
-                 <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Perfect for Businesses Like Yours</h2>
-                 <div className="flex flex-wrap justify-center gap-x-6 gap-y-4 mt-8">
+        <section id="who-its-for" className="py-24 md:py-32 bg-muted/30">
+            <div className="container mx-auto max-w-7xl px-4 md:px-6">
+                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
                     {whoIsItFor.map(who => (
-                        <div key={who} className="flex items-center gap-2 text-lg">
-                           <Check className="h-5 w-5 text-green-500" />
-                           <span>{who}</span>
+                        <div key={who} className="flex flex-col items-center gap-4 group">
+                           <div className="h-1 w-full bg-border group-hover:bg-primary transition-colors duration-500" />
+                           <span className="text-sm font-black uppercase tracking-widest text-center group-hover:text-primary transition-colors">{who}</span>
                         </div>
                     ))}
                  </div>
             </div>
         </section>
 
-        {/* Social Proof Section */}
-        <section className="py-20 md:py-28">
-             <div className="container mx-auto max-w-3xl px-4 md:px-6 text-center">
-                <blockquote className="text-xl italic md:text-2xl text-foreground">
-                    “KREST made managing my invoices so much easier and saved me hours every week. I finally feel in control of my business finances.”
-                </blockquote>
-                <p className="mt-6 font-semibold">- AKR Freight</p>
-             </div>
-        </section>
-
         {/* Pricing Section */}
-        <section id="pricing" className="py-20 md:py-28 bg-muted/40 border-y">
-            <div className="container mx-auto flex max-w-7xl justify-center px-4 md:px-6">
-                <div className="w-full max-w-md rounded-2xl border-2 border-primary bg-card p-8 text-center shadow-2xl shadow-primary/10">
-                    <h3 className="text-3xl font-bold">Simple, Transparent Pricing</h3>
-                    <p className="mt-2 text-muted-foreground">Start with a 1-month free trial. No credit card required.</p>
-                    <div className="my-8">
-                        <span className="text-5xl font-extrabold">R99</span>
-                        <span className="text-lg text-muted-foreground">/month</span>
+        <section id="pricing" className="py-24 md:py-40">
+            <div className="container mx-auto max-w-7xl px-4 md:px-6">
+                <div className="flex flex-col lg:flex-row items-center gap-16">
+                    <div className="lg:w-1/2">
+                        <h2 className="text-5xl font-black uppercase tracking-tighter sm:text-6xl mb-6">Simple pricing <br />for big <span className="text-primary">Growth</span>.</h2>
+                        <p className="text-xl text-muted-foreground leading-relaxed mb-8">
+                            We don't believe in confusing tiers. One plan, unlimited features, built to scale as your business does.
+                        </p>
+                        <div className="space-y-4">
+                            {[
+                                "Unlimited Clients & Invoices",
+                                "AI-Powered Business Insights",
+                                "Task & Inventory Management",
+                                "Secure Cloud Data Storage",
+                                "Premium Email & WhatsApp Support",
+                            ].map((text, i) => (
+                            <div key={i} className="flex items-center gap-3">
+                                <div className="h-5 w-5 rounded-full bg-green-500/10 flex items-center justify-center text-green-600">
+                                    <Check className="h-3 w-3 stroke-[4]" />
+                                </div>
+                                <span className="font-bold uppercase tracking-tight text-foreground/80">{text}</span>
+                            </div>
+                            ))}
+                        </div>
                     </div>
-                     <p className="text-sm text-muted-foreground mb-6">(approx. $5 USD, billed monthly)</p>
-                    <Button size="lg" className="w-full" asChild>
-                        <Link href="/signup">Start Your 1-Month Trial</Link>
-                    </Button>
-                    <ul className="mt-8 space-y-4 text-left">
-                        {[
-                            "Unlimited Clients & Invoices",
-                            "AI-Powered Insights",
-                            "Task & Inventory Management",
-                            "Secure Cloud Data Storage",
-                            "Email & WhatsApp Support",
-                        ].map((text, i) => (
-                           <li key={i} className="flex items-center gap-3">
-                               <Check className="h-5 w-5 text-green-500" />
-                               <span>{text}</span>
-                           </li>
-                        ))}
-                    </ul>
+                    
+                    <div className="lg:w-1/2 w-full max-w-md">
+                        <div className="rounded-[2.5rem] bg-secondary p-12 text-center shadow-2xl relative">
+                            <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-6 py-2 rounded-full font-black uppercase text-xs tracking-widest shadow-xl">
+                              Most Popular
+                            </div>
+                            <h3 className="text-2xl font-black uppercase text-secondary-foreground mb-4">Unlimited Plan</h3>
+                            <div className="my-8">
+                                <span className="text-8xl font-black tracking-tighter text-secondary-foreground">R99</span>
+                                <span className="text-xl font-bold text-secondary-foreground/40">/mo</span>
+                            </div>
+                            <p className="text-secondary-foreground/60 font-bold mb-10">Start with a 1-month free trial. <br />Cancel anytime.</p>
+                            <Button size="lg" className="w-full h-16 rounded-full text-xl font-black uppercase tracking-tight shadow-xl" asChild>
+                                <Link href="/signup">Start Free Trial</Link>
+                            </Button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         {/* FAQ Section */}
-        <section id="faq" className="py-20 md:py-28">
+        <section id="faq" className="py-24 md:py-32 border-t bg-secondary/50 backdrop-blur-sm">
             <div className="container mx-auto max-w-3xl px-4 md:px-6">
-                <div className="text-center">
-                    <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Frequently Asked Questions</h2>
+                <div className="text-center mb-16">
+                    <h2 className="text-4xl font-black uppercase tracking-tighter sm:text-5xl">Questions? <br /><span className="text-primary">Answers.</span></h2>
                 </div>
-                <Accordion type="single" collapsible className="w-full mt-12">
+                <Accordion type="single" collapsible className="w-full space-y-4">
                    {faqItems.map((item, index) => (
-                      <AccordionItem value={`item-${index}`} key={index}>
-                        <AccordionTrigger className="text-lg text-left">{item.question}</AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground text-base">
+                      <AccordionItem value={`item-${index}`} key={index} className="border bg-background rounded-2xl px-6 px-6 overflow-hidden">
+                        <AccordionTrigger className="text-lg font-black uppercase tracking-tight text-left hover:no-underline hover:text-primary transition-colors py-6">
+                            {item.question}
+                        </AccordionTrigger>
+                        <AccordionContent className="text-muted-foreground text-lg leading-relaxed pb-6">
                           {item.answer}
                         </AccordionContent>
                       </AccordionItem>
@@ -307,41 +399,51 @@ export default function LandingPage() {
         </section>
         
         {/* Final CTA Section */}
-        <section className="py-20 md:py-32 border-t bg-muted/40">
-             <div className="container mx-auto max-w-7xl px-4 md:px-6 text-center">
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                    Start Managing Your Business Smarter Today
+        <section className="py-24 md:py-40 border-t relative overflow-hidden">
+             <div className="container relative z-10 mx-auto max-w-7xl px-4 md:px-6 text-center">
+                <h2 className="text-5xl font-black uppercase tracking-tighter sm:text-7xl md:text-8xl mb-10 leading-[0.9]">
+                    The boss of <br />your business <br /><span className="text-primary italic">is you.</span>
                 </h2>
-                <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-                    Join hundreds of small businesses who have taken control of their finances and operations with KREST.
+                <p className="mx-auto mt-4 max-w-xl text-xl font-medium text-muted-foreground">
+                    Stop letting admin hold you back. Start managing your business smarter today with KREST.
                 </p>
-                <div className="mt-8">
-                    <Button size="lg" asChild>
-                        <Link href="/signup">Start Your Free Trial Now <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <div className="mt-12">
+                    <Button size="lg" className="h-16 rounded-full px-12 text-xl font-black uppercase tracking-tight shadow-2xl" asChild>
+                        <Link href="/signup">Claim Your Free Month <ArrowRight className="ml-2 h-6 w-6" /></Link>
                     </Button>
                 </div>
             </div>
+            
+            {/* Background elements */}
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
         </section>
       </main>
 
-      <footer className="w-full border-t">
-        <div className="container mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-8 sm:flex-row md:px-6">
-            <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
+      <footer className="w-full border-t bg-secondary py-12 md:py-20 text-secondary-foreground">
+        <div className="container mx-auto flex max-w-7xl flex-col items-center justify-between gap-12 px-4 md:flex-row md:px-6">
+            <div className="flex flex-col items-center text-center md:items-start md:text-left">
                 <Logo />
-                <p className="mt-2 text-sm text-muted-foreground">&copy; {new Date().getFullYear()} KREST Business Solutions. All rights reserved.</p>
+                <p className="mt-6 text-sm font-bold uppercase tracking-widest text-secondary-foreground/40">
+                  &copy; {new Date().getFullYear()} KREST Business Solutions. <br /> Built for growth.
+                </p>
             </div>
-            <div className="flex flex-col items-center gap-4 sm:items-end">
-              <nav className="flex gap-4 sm:gap-6">
-                  <Link href="/terms" className="text-sm text-muted-foreground hover:text-foreground">Terms</Link>
-                  <Link href="/privacy" className="text-sm text-muted-foreground hover:text-foreground">Privacy</Link>
-                  <a href="https://dulusdatadynamics.netlify.app" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground">Website</a>
+            
+            <div className="flex flex-col items-center gap-10 md:items-end">
+              <nav className="flex flex-wrap justify-center gap-x-8 gap-y-4">
+                  <Link href="/terms" className="text-sm font-black uppercase tracking-widest hover:text-primary transition-colors">Terms</Link>
+                  <Link href="/privacy" className="text-sm font-black uppercase tracking-widest hover:text-primary transition-colors">Privacy</Link>
+                  <a href="https://dulusdatadynamics.netlify.app" target="_blank" rel="noopener noreferrer" className="text-sm font-black uppercase tracking-widest hover:text-primary transition-colors">Developer</a>
               </nav>
-              <div className="flex gap-4">
-                  <a href="https://youtube.com/@dbmsa_yt?si=OgH9TxJo4hJ_87Es" target="_blank" rel="noopener noreferrer" aria-label="Youtube" className="text-muted-foreground transition-colors hover:text-foreground">
+              
+              <div className="flex gap-6">
+                  <a href="https://youtube.com/@dbmsa_yt?si=OgH9TxJo4hJ_87Es" target="_blank" rel="noopener noreferrer" className="h-12 w-12 rounded-full border border-secondary-foreground/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300">
                       <Youtube className="h-5 w-5" />
                   </a>
-                  <a href="https://www.instagram.com/dbm_sa?igsh=b2tpamVtNTg4Nmtk" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-muted-foreground transition-colors hover:text-foreground">
+                  <a href="https://www.instagram.com/dbm_sa?igsh=b2tpamVtNTg4Nmtk" target="_blank" rel="noopener noreferrer" className="h-12 w-12 rounded-full border border-secondary-foreground/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300">
                       <Instagram className="h-5 w-5" />
+                  </a>
+                  <a href="#" className="h-12 w-12 rounded-full border border-secondary-foreground/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300">
+                      <Globe className="h-5 w-5" />
                   </a>
               </div>
             </div>

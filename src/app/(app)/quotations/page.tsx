@@ -26,7 +26,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuSubContent
 } from '@/components/ui/dropdown-menu';
-import { MoreHorizontal, PlusCircle, Trash, Eye, CheckCircle, Clock, AlertCircle, CircleDot, Pencil, Send, MessageSquare, Mail, Search, FileCheck, Ban, ArrowRightLeft } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, Trash, Eye, CheckCircle, Clock, AlertCircle, CircleDot, Pencil, Send, MessageSquare, Mail, Search, FileCheck, Ban, ArrowRightLeft, ClipboardList } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';

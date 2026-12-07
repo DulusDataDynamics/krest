@@ -6,7 +6,7 @@ import { useAuth } from '@/firebase';
 import { Protected } from '@/components/auth/protected';
 import { Logo } from '@/components/logo';
 import Link from 'next/link';
-import { MAIN_NAV, TRANSPORT_NAV, SUPPORT_LINKS } from '@/lib/constants';
+import { MAIN_NAV, SALES_NAV, OPERATIONS_NAV, SUPPORT_LINKS } from '@/lib/constants';
 import { UserNav } from '@/components/app/user-nav';
 import {
   SidebarProvider,
@@ -23,12 +23,7 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarGroupContent,
-  SidebarMenuSub,
-  SidebarMenuSubItem,
-  SidebarMenuSubButton,
 } from '@/components/ui/sidebar';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { ChevronRight, Truck } from 'lucide-react';
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -37,12 +32,13 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   // Create a list of all protected app routes from the constants.
   const appRoutes = [
     ...MAIN_NAV.map((link) => link.href),
-    ...TRANSPORT_NAV.map((link) => link.href),
+    ...SALES_NAV.map((link) => link.href),
+    ...OPERATIONS_NAV.map((link) => link.href),
     ...SUPPORT_LINKS.map((link) => link.href),
   ];
 
   // Determine the page type based on the current path.
-  const isAppPage = appRoutes.some((route) => pathname.startsWith(route)) || pathname.includes('/invoices/');
+  const isAppPage = appRoutes.some((route) => pathname.startsWith(route)) || pathname.includes('/invoices/') || pathname.includes('/quotations/');
   const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
   const isPrintPage = pathname.endsWith('/print');
   const isPublicPage = !isAppPage && !isAuthPage;
@@ -65,25 +61,18 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     );
   }
 
-  // If it's a print page, we want a clean view without sidebars or headers.
   if (isPrintPage) {
     return <Protected>{children}</Protected>;
   }
 
-  // If user is not logged in and is trying to access an app page,
-  // the Protected component will handle the redirect to the login page.
   if (!user && isAppPage) {
     return <Protected>{children}</Protected>;
   }
 
-  // If it's a public or auth page, render children directly without the main app layout.
   if (isPublicPage || isAuthPage) {
     return <>{children}</>;
   }
 
-  const isTransportActive = TRANSPORT_NAV.some(item => pathname.startsWith(item.href));
-
-  // If the user is logged in, render the main app layout for app pages.
   return (
     <Protected>
       <SidebarProvider>
@@ -94,7 +83,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
           <SidebarSeparator />
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel>WORKSPACE</SidebarGroupLabel>
+              <SidebarGroupLabel>GENERAL</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {MAIN_NAV.map((link) => (
@@ -116,33 +105,47 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             </SidebarGroup>
 
             <SidebarGroup>
-              <SidebarMenu>
-                <Collapsible defaultOpen={isTransportActive} className="group/collapsible">
-                  <SidebarMenuItem>
-                    <CollapsibleTrigger asChild>
-                      <SidebarMenuButton tooltip="Transport" isActive={isTransportActive}>
-                        <Truck />
-                        <span>Transport</span>
-                        <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+              <SidebarGroupLabel>SALES</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {SALES_NAV.map((link) => (
+                    <SidebarMenuItem key={link.href}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={pathname === link.href}
+                        tooltip={{ children: link.label }}
+                      >
+                        <Link href={link.href}>
+                          <link.icon />
+                          <span>{link.label}</span>
+                        </Link>
                       </SidebarMenuButton>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <SidebarMenuSub>
-                        {TRANSPORT_NAV.map((item) => (
-                          <SidebarMenuSubItem key={item.href}>
-                            <SidebarMenuSubButton asChild isActive={pathname === item.href}>
-                              <Link href={item.href}>
-                                <item.icon />
-                                <span>{item.label}</span>
-                              </Link>
-                            </SidebarMenuSubButton>
-                          </SidebarMenuSubItem>
-                        ))}
-                      </SidebarMenuSub>
-                    </CollapsibleContent>
-                  </SidebarMenuItem>
-                </Collapsible>
-              </SidebarMenu>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+
+            <SidebarGroup>
+              <SidebarGroupLabel>OPERATIONS</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {OPERATIONS_NAV.map((link) => (
+                    <SidebarMenuItem key={link.href}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={pathname === link.href}
+                        tooltip={{ children: link.label }}
+                      >
+                        <Link href={link.href}>
+                          <link.icon />
+                          <span>{link.label}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
             </SidebarGroup>
           </SidebarContent>
           <SidebarFooter className="flex-col !items-stretch">

@@ -6,6 +6,7 @@ export type Client = {
 };
 
 export type InvoiceStatus = 'Draft' | 'Unpaid' | 'Paid' | 'Overdue';
+export type QuotationStatus = 'Draft' | 'Sent' | 'Accepted' | 'Declined' | 'Expired' | 'Converted';
 
 export type InvoiceItem = {
   description: string;
@@ -33,6 +34,25 @@ export type Invoice = {
   total: number;
   dueDate: string; // ISO Date
   createdAt: string; // ISO Date
+  sourceQuotationId?: string;
+  sourceQuotationNumber?: string;
+};
+
+export type Quotation = {
+  id: string;
+  clientId: string;
+  quotationNumber: string;
+  status: QuotationStatus;
+  items: InvoiceItem[];
+  total: number;
+  issueDate: string; // ISO Date
+  expiryDate: string; // ISO Date
+  createdAt: string; // ISO Date
+  notes?: string;
+  terms?: string;
+  convertedInvoiceId?: string;
+  acceptedAt?: string;
+  acceptedBy?: string;
 };
 
 export type TaskStatus = 'Pending' | 'In Progress' | 'Completed';
@@ -81,6 +101,7 @@ export type InvoiceSettings = {
   invoiceContactEmail?: string;
   invoiceContactPhone?: string;
   invoicePrefix?: string;
+  quotationPrefix?: string;
   defaultDueDays?: number;
   paymentTerms?: string;
   footerMessage?: string;

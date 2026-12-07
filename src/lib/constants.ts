@@ -8,6 +8,7 @@ import {
   LifeBuoy,
   Truck,
   Boxes,
+  ClipboardList,
 } from 'lucide-react';
 
 export const MAIN_NAV = [
@@ -21,33 +22,41 @@ export const MAIN_NAV = [
     icon: Users,
     label: 'Clients',
   },
+];
+
+export const SALES_NAV = [
+  {
+    href: '/quotations',
+    icon: ClipboardList,
+    label: 'Quotations',
+  },
   {
     href: '/invoices',
     icon: FileText,
     label: 'Invoices',
   },
   {
+    href: '/transport-invoices',
+    icon: Truck,
+    label: 'Transport Invoices',
+  },
+];
+
+export const OPERATIONS_NAV = [
+  {
     href: '/tasks',
     icon: CheckCircle2,
     label: 'Tasks',
   },
   {
-    href: '/reports',
-    icon: BarChart3,
-    label: 'Reports',
-  },
-];
-
-export const TRANSPORT_NAV = [
-  {
-    href: '/transport-invoices',
-    icon: FileText,
-    label: 'Transport Invoices',
-  },
-  {
     href: '/loads',
     icon: Boxes,
     label: 'Loads',
+  },
+  {
+    href: '/reports',
+    icon: BarChart3,
+    label: 'Reports',
   },
 ];
 

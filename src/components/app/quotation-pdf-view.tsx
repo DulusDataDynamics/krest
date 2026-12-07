@@ -1,0 +1,104 @@
+'use client';
+import { Client, BusinessProfile, InvoiceSettings, Quotation } from '@/lib/types';
+import { Building } from 'lucide-react';
+
+interface QuotationPDFViewProps {
+  client: Client;
+  quotation: Quotation;
+  profile: BusinessProfile;
+  settings: InvoiceSettings;
+}
+
+export function QuotationPDFView({ client, quotation, profile, settings }: QuotationPDFViewProps) {
+  const brandColor = settings?.brandColor || '#199 58% 58%';
+
+  return (
+    <div className="bg-white p-10 text-black w-full max-w-[800px] mx-auto shadow-none print:p-0">
+      <div className="flex justify-between items-start border-b-2 pb-6 mb-8" style={{ borderColor: brandColor }}>
+        <div>
+          {settings?.companyLogoUrl ? (
+            <img src={settings.companyLogoUrl} alt="Logo" className="h-16 w-auto mb-4 object-contain" />
+          ) : (
+            <div className="flex h-16 w-16 items-center justify-center rounded bg-gray-100 mb-4">
+              <Building className="h-8 w-8 text-gray-400" />
+            </div>
+          )}
+          <h2 className="text-2xl font-bold uppercase">{profile.companyName || 'Your Business'}</h2>
+          <p className="text-sm text-gray-600 leading-tight max-w-[300px]">{profile.businessAddress}</p>
+          <p className="text-sm text-gray-600">Email: {profile.businessEmail}</p>
+          <p className="text-sm text-gray-600">Phone: {profile.businessPhone}</p>
+        </div>
+
+        <div className="text-right">
+          <h1 className="text-5xl font-black mb-2 tracking-tighter" style={{ color: brandColor }}>QUOTATION</h1>
+          <p className="text-sm font-bold"># {quotation.quotationNumber || quotation.id.substring(0, 6).toUpperCase()}</p>
+          <p className="text-sm">Date: {new Date(quotation.issueDate).toLocaleDateString()}</p>
+          <p className="text-sm">Expires: {new Date(quotation.expiryDate).toLocaleDateString()}</p>
+        </div>
+      </div>
+
+      <div className="mb-8">
+        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Prepared For:</h3>
+        <p className="text-lg font-bold">{client.name}</p>
+        <p className="text-sm text-gray-600">{client.email}</p>
+        {client.phone && <p className="text-sm text-gray-600">{client.phone}</p>}
+      </div>
+
+      <table className="w-full text-left border-collapse mb-8">
+        <thead>
+          <tr className="text-white" style={{ backgroundColor: brandColor }}>
+            <th className="p-3 text-sm font-bold">Description</th>
+            <th className="p-3 text-center text-sm font-bold">Qty</th>
+            <th className="p-3 text-right text-sm font-bold">Unit Price</th>
+            <th className="p-3 text-right text-sm font-bold">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {quotation.items?.map((item, i) => (
+            <tr key={i} className="border-b border-gray-100 break-inside-avoid">
+              <td className="p-3 text-sm font-medium">{item.description}</td>
+              <td className="p-3 text-center text-sm">{item.quantity}</td>
+              <td className="p-3 text-right text-sm">R {Number(item.price).toFixed(2)}</td>
+              <td className="p-3 text-right text-sm font-semibold">R {(item.quantity * item.price).toFixed(2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div className="footer-section break-inside-avoid">
+        <div className="flex justify-end mb-12">
+          <div className="w-full max-w-[300px]">
+            <div className="flex justify-between py-4 text-xl border-b-2" style={{ borderColor: brandColor }}>
+              <span className="font-black uppercase tracking-tighter">Quote Total</span>
+              <span className="font-black" style={{ color: brandColor }}>R {Number(quotation.total).toFixed(2)}</span>
+            </div>
+          </div>
+        </div>
+
+        {quotation.notes && (
+            <div className="mb-8">
+                <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Notes</h4>
+                <p className="text-xs text-gray-600 italic whitespace-pre-wrap">{quotation.notes}</p>
+            </div>
+        )}
+
+        <div className="border-t border-gray-100 pt-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div>
+              <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Terms & Conditions</h4>
+              <p className="text-[10px] text-gray-500 whitespace-pre-wrap leading-relaxed">
+                {quotation.terms || "This quotation is valid for 14 days from the issue date."}
+              </p>
+            </div>
+            <div className="text-right flex flex-col justify-end">
+              <p className="text-lg font-bold italic" style={{ color: brandColor }}>We look forward to working with you!</p>
+              {settings?.showWatermark && (
+                <p className="text-[10px] text-gray-300 mt-4 uppercase">Generated by KREST Business Manager</p>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

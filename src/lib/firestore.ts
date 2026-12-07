@@ -13,8 +13,9 @@ import {
   orderBy,
   Firestore,
   writeBatch,
+  Timestamp,
 } from 'firebase/firestore';
-import type { Client, Invoice, Task, BusinessProfile, InvoiceSettings, TaskStatus, TaskPriority, InvoiceStatus, Load } from './types';
+import type { Client, Invoice, Task, BusinessProfile, InvoiceSettings, TaskStatus, TaskPriority, InvoiceStatus, Load, Quotation, QuotationStatus } from './types';
 
 function getCollectionRef(db: Firestore, userId: string, collectionName: string) {
     return collection(db, 'users', userId, collectionName);
@@ -41,6 +42,14 @@ export function subscribeToInvoices(db: Firestore, userId: string, callback: (da
   return onSnapshot(q, (snapshot) => {
     const invoicesData = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })) as Invoice[];
     callback(invoicesData);
+  });
+}
+
+export function subscribeToQuotations(db: Firestore, userId: string, callback: (data: Quotation[]) => void) {
+  const q = query(getCollectionRef(db, userId, 'quotations'), orderBy('createdAt', 'desc'));
+  return onSnapshot(q, (snapshot) => {
+    const quotationsData = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })) as Quotation[];
+    callback(quotationsData);
   });
 }
 
@@ -100,6 +109,18 @@ export async function saveInvoice(db: Firestore, userId: string, id: string | nu
   }
 }
 
+export async function saveQuotation(db: Firestore, userId: string, id: string | null, data: Omit<Quotation, 'id'>) {
+  if (id) {
+    await setDoc(getDocRef(db, userId, 'quotations', id), data, { merge: true });
+  } else {
+    const quotationDataWithTimestamp = {
+      ...data,
+      createdAt: new Date().toISOString(),
+    };
+    await addDoc(getCollectionRef(db, userId, 'quotations'), quotationDataWithTimestamp);
+  }
+}
+
 // ============================================================================
 // Quick Updates & Actions
 // ============================================================================
@@ -114,6 +135,14 @@ export async function updateTaskPriority(db: Firestore, userId: string, id: stri
 
 export async function updateInvoiceStatus(db: Firestore, userId: string, id: string, status: InvoiceStatus) {
   await updateDoc(getDocRef(db, userId, 'invoices', id), { status });
+}
+
+export async function updateQuotationStatus(db: Firestore, userId: string, id: string, status: QuotationStatus) {
+  const updateData: any = { status };
+  if (status === 'Accepted') {
+    updateData.acceptedAt = new Date().toISOString();
+  }
+  await updateDoc(getDocRef(db, userId, 'quotations', id), updateData);
 }
 
 export async function duplicateInvoice(db: Firestore, userId: string, invoiceId: string) {
@@ -137,6 +166,46 @@ export async function duplicateInvoice(db: Firestore, userId: string, invoiceId:
     await addDoc(getCollectionRef(db, userId, 'invoices'), duplicatedInvoice);
 }
 
+export async function convertQuotationToInvoice(db: Firestore, userId: string, quotationId: string) {
+  const quotationRef = getDocRef(db, userId, 'quotations', quotationId);
+  const quotationSnap = await getDoc(quotationRef);
+
+  if (!quotationSnap.exists()) {
+    throw new Error("Quotation not found.");
+  }
+
+  const qData = quotationSnap.data() as Quotation;
+  
+  if (qData.status === 'Converted') {
+    throw new Error("This quotation has already been converted.");
+  }
+
+  const batch = writeBatch(db);
+
+  const invoiceData: Omit<Invoice, 'id'> = {
+    clientId: qData.clientId,
+    type: 'standard',
+    status: 'Unpaid',
+    items: qData.items,
+    total: qData.total,
+    dueDate: new Date(new Date().setDate(new Date().getDate() + 30)).toISOString().split('T')[0],
+    createdAt: new Date().toISOString(),
+    sourceQuotationId: quotationId,
+    sourceQuotationNumber: qData.quotationNumber,
+  };
+
+  const invoiceRef = doc(getCollectionRef(db, userId, 'invoices'));
+  batch.set(invoiceRef, invoiceData);
+  
+  batch.update(quotationRef, {
+    status: 'Converted',
+    convertedInvoiceId: invoiceRef.id
+  });
+
+  await batch.commit();
+  return invoiceRef.id;
+}
+
 // ============================================================================
 // Delete Operations
 // ============================================================================
@@ -156,6 +225,10 @@ export async function deleteClient(db: Firestore, userId: string, id: string) {
 
 export async function deleteInvoice(db: Firestore, userId: string, id: string) {
     await deleteDoc(getDocRef(db, userId, 'invoices', id));
+}
+
+export async function deleteQuotation(db: Firestore, userId: string, id: string) {
+    await deleteDoc(getDocRef(db, userId, 'quotations', id));
 }
 
 export async function deleteTask(db: Firestore, userId: string, id: string) {

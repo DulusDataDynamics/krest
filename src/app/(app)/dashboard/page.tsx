@@ -5,12 +5,12 @@ import {
   subscribeToClients,
   subscribeToInvoices,
   subscribeToTasks,
-  subscribeToLoads,
+  subscribeToQuotations,
 } from '@/lib/firestore';
-import { Client, Invoice, Task, Load } from '@/lib/types';
+import { Client, Invoice, Task, Quotation } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { StatCard } from '@/components/app/stat-card';
-import { Users, FileText, CheckCircle2, Boxes } from 'lucide-react';
+import { Users, FileText, CheckCircle2, ClipboardList } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -40,7 +40,7 @@ export default function DashboardPage() {
   const [clients, setClients] = useState<Client[]>([]);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [loads, setLoads] = useState<Load[]>([]);
+  const [quotations, setQuotations] = useState<Quotation[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -52,8 +52,8 @@ export default function DashboardPage() {
     const unsubClients = subscribeToClients(db, user.uid, setClients);
     const unsubInvoices = subscribeToInvoices(db, user.uid, setInvoices);
     const unsubTasks = subscribeToTasks(db, user.uid, setTasks);
-    const unsubLoads = subscribeToLoads(db, user.uid, (data) => {
-      setLoads(data);
+    const unsubQuotations = subscribeToQuotations(db, user.uid, (data) => {
+      setQuotations(data);
       setLoading(false); 
     });
 
@@ -61,7 +61,7 @@ export default function DashboardPage() {
       unsubClients();
       unsubInvoices();
       unsubTasks();
-      unsubLoads();
+      unsubQuotations();
     };
   }, [db, user?.uid, isUserLoading]);
 
@@ -109,11 +109,14 @@ export default function DashboardPage() {
               value={pendingTasks.toString()}
               icon={CheckCircle2}
             />
-             <StatCard
-              title="Total Loads"
-              value={loads.length.toString()}
-              icon={Boxes}
-            />
+             <Link href="/quotations">
+                <StatCard
+                    title="Total Quotations"
+                    value={quotations.length.toString()}
+                    icon={ClipboardList}
+                    description="View Proposals"
+                />
+             </Link>
           </>
         )}
       </div>

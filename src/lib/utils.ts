@@ -1,6 +1,6 @@
 import { type ClassValue, clsx } from "clsx"
 import { twMerge } from "tailwind-merge"
-import type { InvoiceItem, Invoice, Client } from "./types"
+import type { InvoiceItem, Invoice, Client, TripRow } from "./types"
 import type { GenerateRevenueInsightsInput } from "@/ai/flows/generate-revenue-insights"
  
 export function cn(...inputs: ClassValue[]) {
@@ -34,21 +34,39 @@ export function mapToAISchema(invoices: Invoice[], clients: Client[]): GenerateR
   const clientsMap = new Map(clients.map(c => [c.id, c]));
 
   const sales = invoices.flatMap(invoice => {
-    if (invoice.status !== 'Paid' || !invoice.items) {
+    if (invoice.status !== 'Paid') {
       return [];
     }
-    const client = clientsMap.get(invoice.clientId);
-    return invoice.items.map((item: InvoiceItem) => {
-      const qty = parseFloat(String(item.quantity || 0));
-      const prc = parseFloat(String(item.price || 0));
-      return {
+
+    const createdAt = invoice.createdAt || new Date().toISOString();
+
+    // Handle Transport Invoices (Trips)
+    if (invoice.type === 'transport' && invoice.trips) {
+      return invoice.trips.map((trip: TripRow) => ({
         id: invoice.id,
-        product: item.description,
-        amount: Math.round(((qty * prc) + Number.EPSILON) * 100) / 100,
-        quantity: qty,
-        date: invoice.createdAt || new Date().toISOString(),
-      };
-    });
+        product: `Transport: ${trip.from} to ${trip.to} (${trip.container})`,
+        amount: Number(trip.rate) || 0,
+        quantity: 1,
+        date: createdAt,
+      }));
+    }
+
+    // Handle Standard Invoices (Items)
+    if (invoice.items) {
+      return invoice.items.map((item: InvoiceItem) => {
+        const qty = parseFloat(String(item.quantity || 0));
+        const prc = parseFloat(String(item.price || 0));
+        return {
+          id: invoice.id,
+          product: item.description,
+          amount: Math.round(((qty * prc) + Number.EPSILON) * 100) / 100,
+          quantity: qty,
+          date: createdAt,
+        };
+      });
+    }
+
+    return [];
   });
 
   return { sales };

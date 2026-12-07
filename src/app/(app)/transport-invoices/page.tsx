@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo, useTransition } from 'react';
@@ -162,12 +163,19 @@ export default function TransportInvoicesPage() {
 
   const handleSendEmail = (invoice: Invoice) => {
     const client = clients.find(c => c.id === invoice.clientId);
-    if (!client) return;
+    if (!client || !client.email) {
+      toast({
+          variant: 'destructive',
+          title: 'Cannot Send Email',
+          description: 'This client does not have a valid email address saved.',
+      });
+      return;
+    }
 
-    const subject = `Transport Invoice ${invoice.id.substring(0, 6).toUpperCase()} from Dulus Business Manager`;
+    const subject = `Transport Invoice ${invoice.id.substring(0, 6).toUpperCase()} from KREST`;
     const body = `Hi ${client.name},\n\nPlease find your transport invoice attached (you can download it from the app).\n\nTotal Amount: R ${invoice.total.toFixed(2)}\nDue Date: ${new Date(invoice.dueDate).toLocaleDateString()}\n\nThank you!`;
-    const url = `mailto:${client.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.open(url, '_blank');
+    const mailtoUrl = `mailto:${client.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoUrl;
   };
 
   const getStatusBadge = (status: InvoiceStatus) => {

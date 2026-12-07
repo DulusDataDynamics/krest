@@ -1,3 +1,4 @@
+
 'use client';
 import {
   Table,
@@ -117,8 +118,7 @@ export default function ClientsPage() {
       });
       return;
     }
-    const url = `mailto:${client.email}`;
-    window.open(url, '_blank');
+    window.location.href = `mailto:${client.email}`;
   };
 
   const confirmDelete = async () => {

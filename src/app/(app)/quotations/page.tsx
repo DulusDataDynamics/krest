@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState, useMemo, useTransition } from 'react';
@@ -200,14 +201,14 @@ export default function QuotationsPage() {
       toast({
           variant: 'destructive',
           title: 'Cannot Send Email',
-          description: 'This client does not have an email address saved.',
+          description: 'This client does not have a valid email address saved.',
       });
       return;
     }
     const subject = `Quotation ${q.quotationNumber || q.id.substring(0, 6).toUpperCase()} from KREST`;
     const body = `Hi ${client.name},\n\nPlease find your quotation attached for R ${q.total.toFixed(2)}.\n\nBest regards,\nKREST Team`;
-    const url = `mailto:${client.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.open(url, '_blank');
+    const mailtoUrl = `mailto:${client.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoUrl;
   };
 
   const getStatusBadge = (status: QuotationStatus) => {

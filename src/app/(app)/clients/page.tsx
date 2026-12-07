@@ -1,4 +1,3 @@
-
 'use client';
 import {
   Table,
@@ -118,7 +117,11 @@ export default function ClientsPage() {
       });
       return;
     }
-    window.location.href = `mailto:${client.email}`;
+    
+    const mailtoUrl = `mailto:${client.email}?subject=${encodeURIComponent('Hello from KREST')}`;
+    const link = document.createElement('a');
+    link.href = mailtoUrl;
+    link.click();
   };
 
   const confirmDelete = async () => {

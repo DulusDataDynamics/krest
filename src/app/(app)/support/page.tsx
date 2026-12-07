@@ -66,10 +66,10 @@ export default function SupportPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-           <p className="text-sm text-muted-foreground">For assistance, feature requests, or to report a bug, please contact our support team. We're here to help you get the most out of Dulus Business Manager.</p>
+           <p className="text-sm text-muted-foreground">For assistance, feature requests, or to report a bug, please contact our support team. We're here to help you get the most out of KREST Business Manager.</p>
             <div className="flex flex-col sm:flex-row gap-4">
                 <Button asChild className="w-full sm:w-auto">
-                    <Link href="mailto:dulusdatadynamics@gmail.com">
+                    <Link href="mailto:support@krest.co.za">
                         <Mail className="mr-2 h-4 w-4" />
                         Contact via Email
                     </Link>

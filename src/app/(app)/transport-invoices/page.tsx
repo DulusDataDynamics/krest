@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo, useTransition } from 'react';
@@ -175,7 +174,10 @@ export default function TransportInvoicesPage() {
     const subject = `Transport Invoice ${invoice.id.substring(0, 6).toUpperCase()} from KREST`;
     const body = `Hi ${client.name},\n\nPlease find your transport invoice attached (you can download it from the app).\n\nTotal Amount: R ${invoice.total.toFixed(2)}\nDue Date: ${new Date(invoice.dueDate).toLocaleDateString()}\n\nThank you!`;
     const mailtoUrl = `mailto:${client.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailtoUrl;
+    
+    const link = document.createElement('a');
+    link.href = mailtoUrl;
+    link.click();
   };
 
   const getStatusBadge = (status: InvoiceStatus) => {

@@ -130,7 +130,7 @@ export default function SettingsPage() {
   const invoiceForm = useForm<InvoiceSettingsFormValues>({
     resolver: zodResolver(invoiceSettingsSchema),
      defaultValues: {
-        brandColor: '#2B579A',
+        brandColor: '#ff6b5b',
         invoiceContactName: '',
         invoiceContactEmail: '',
         invoiceContactPhone: '',

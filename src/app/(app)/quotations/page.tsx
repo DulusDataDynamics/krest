@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState, useMemo, useTransition } from 'react';
@@ -208,7 +207,10 @@ export default function QuotationsPage() {
     const subject = `Quotation ${q.quotationNumber || q.id.substring(0, 6).toUpperCase()} from KREST`;
     const body = `Hi ${client.name},\n\nPlease find your quotation attached for R ${q.total.toFixed(2)}.\n\nBest regards,\nKREST Team`;
     const mailtoUrl = `mailto:${client.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailtoUrl;
+    
+    const link = document.createElement('a');
+    link.href = mailtoUrl;
+    link.click();
   };
 
   const getStatusBadge = (status: QuotationStatus) => {

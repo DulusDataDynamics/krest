@@ -40,6 +40,7 @@ import type { Firestore } from 'firebase/firestore';
 import { ScrollArea } from '../ui/scroll-area';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import { Textarea } from '../ui/textarea';
+import { useToast } from '@/hooks/use-toast';
 
 const quotationItemSchema = z.object({
   description: z.string().min(1, "Description is required."),
@@ -70,6 +71,7 @@ interface QuotationFormProps {
 
 export function QuotationForm({ db, userId, isOpen, onClose, quotation, settings }: QuotationFormProps) {
   const [clients, setClients] = useState<Client[]>([]);
+  const { toast } = useToast();
 
   const form = useForm<QuotationFormValues>({
     resolver: zodResolver(formSchema),
@@ -140,23 +142,35 @@ export function QuotationForm({ db, userId, isOpen, onClose, quotation, settings
       createdAt: quotation?.createdAt || new Date().toISOString(),
     };
 
-    await saveQuotation(db, userId, quotation?.id || null, quotationData as any);
-    onClose();
+    try {
+      await saveQuotation(db, userId, quotation?.id || null, quotationData as any);
+      toast({
+        title: quotation ? "Quotation Updated" : "Quotation Created",
+        description: "The document has been successfully saved to your records.",
+      });
+      onClose();
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Could not save quotation. Please try again.",
+      });
+    }
   };
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-5xl">
-        <DialogHeader>
+      <DialogContent className="max-w-5xl h-[90vh] flex flex-col p-0 overflow-hidden">
+        <DialogHeader className="p-6 pb-2">
           <DialogTitle>{quotation ? 'Edit Quotation' : 'Create Quotation'}</DialogTitle>
           <DialogDescription>
-            Prepare a professional proposal for your client.
+            Prepare a professional proposal for your client. Add rows and items as needed.
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <ScrollArea className="max-h-[75vh] p-1">
-              <div className="space-y-6 p-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col flex-1 overflow-hidden">
+            <ScrollArea className="flex-1">
+              <div className="space-y-6 p-6">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <FormField
                     control={form.control}
@@ -285,7 +299,7 @@ export function QuotationForm({ db, userId, isOpen, onClose, quotation, settings
                   </div>
                 </div>
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 pb-12">
                     <div className="space-y-4">
                          <FormField control={form.control} name="notes" render={({ field }) => (
                             <FormItem><FormLabel>Notes to Client</FormLabel><FormControl><Textarea {...field} placeholder="Visible on the document..." /></FormControl></FormItem>
@@ -308,10 +322,9 @@ export function QuotationForm({ db, userId, isOpen, onClose, quotation, settings
                         </div>
                     </div>
                 </div>
-
               </div>
             </ScrollArea>
-            <DialogFooter className="pt-4 px-4 bg-muted/20 rounded-b-2xl">
+            <DialogFooter className="p-6 bg-muted/20 border-t">
               <Button type="button" variant="ghost" onClick={onClose}>Discard</Button>
               <Button type="submit" className="px-8 font-black uppercase tracking-tight">Save Quotation</Button>
             </DialogFooter>

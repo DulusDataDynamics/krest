@@ -25,6 +25,7 @@ import { Input } from '@/components/ui/input';
 import { Client } from '@/lib/types';
 import { saveClient } from '@/lib/firestore';
 import type { Firestore } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -47,6 +48,7 @@ interface ClientFormProps {
 }
 
 export function ClientForm({ db, userId, isOpen, onClose, client }: ClientFormProps) {
+  const { toast } = useToast();
   const form = useForm<ClientFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -69,8 +71,20 @@ export function ClientForm({ db, userId, isOpen, onClose, client }: ClientFormPr
   }, [client, form, isOpen]);
 
   const onSubmit = async (data: ClientFormValues) => {
-    await saveClient(db, userId, client?.id || null, data);
-    onClose();
+    try {
+      await saveClient(db, userId, client?.id || null, data);
+      toast({
+        title: client ? "Client Updated" : "Client Registered",
+        description: `${data.name} has been saved successfully.`,
+      });
+      onClose();
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Failed to save client data.",
+      });
+    }
   };
 
   return (

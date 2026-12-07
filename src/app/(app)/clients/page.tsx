@@ -15,7 +15,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle, MessageSquare, Search, Phone, Mail } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, MessageSquare, Search, Phone, Mail, Send } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -108,11 +108,28 @@ export default function ClientsPage() {
     window.open(url, '_blank');
   };
 
+  const handleSendEmail = (client: Client) => {
+    if (!client.email) {
+      toast({
+        variant: 'destructive',
+        title: 'No Email',
+        description: `Client ${client.name} does not have an email address saved.`,
+      });
+      return;
+    }
+    const url = `mailto:${client.email}`;
+    window.open(url, '_blank');
+  };
+
   const confirmDelete = async () => {
     if (clientToDelete && db && user?.uid) {
       await deleteClient(db, user.uid, clientToDelete.id);
       setIsDeleteDialogOpen(false);
       setClientToDelete(null);
+      toast({
+        title: "Client Removed",
+        description: "The client and their history have been deleted.",
+      });
     }
   };
 
@@ -182,15 +199,26 @@ export default function ClientsPage() {
                         </div>
                       </TableCell>
                       <TableCell className="hidden md:table-cell text-center">
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          className="text-primary hover:bg-primary/10 rounded-full"
-                          onClick={() => handleSendMessage(client)}
-                        >
-                          <MessageSquare className="mr-2 h-4 w-4" />
-                          Chat
-                        </Button>
+                        <div className="flex items-center justify-center gap-2">
+                            <Button 
+                                variant="ghost" 
+                                size="sm" 
+                                className="text-primary hover:bg-primary/10 rounded-full"
+                                onClick={() => handleSendMessage(client)}
+                            >
+                                <MessageSquare className="mr-2 h-4 w-4" />
+                                Chat
+                            </Button>
+                            <Button 
+                                variant="ghost" 
+                                size="sm" 
+                                className="text-primary hover:bg-primary/10 rounded-full"
+                                onClick={() => handleSendEmail(client)}
+                            >
+                                <Send className="mr-2 h-4 w-4" />
+                                Email
+                            </Button>
+                        </div>
                       </TableCell>
                       <TableCell className="hidden sm:table-cell">
                         <div className="flex flex-col gap-1">
@@ -217,6 +245,9 @@ export default function ClientsPage() {
                             <DropdownMenuItem onClick={() => handleEditClient(client)}>Update Profile</DropdownMenuItem>
                              <DropdownMenuItem onClick={() => handleSendMessage(client)}>
                               Open WhatsApp
+                            </DropdownMenuItem>
+                             <DropdownMenuItem onClick={() => handleSendEmail(client)}>
+                              Send Email
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={() => handleDeleteClient(client)} className="text-destructive font-bold">Remove Client</DropdownMenuItem>

@@ -39,6 +39,7 @@ import { saveInvoice, subscribeToClients } from '@/lib/firestore';
 import type { Firestore } from 'firebase/firestore';
 import { ScrollArea } from '../ui/scroll-area';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
+import { useToast } from '@/hooks/use-toast';
 
 const invoiceItemSchema = z.object({
   description: z.string().min(1, "Description is required."),
@@ -67,6 +68,7 @@ interface InvoiceFormProps {
 
 export function InvoiceForm({ db, userId, isOpen, onClose, invoice }: InvoiceFormProps) {
   const [clients, setClients] = useState<Client[]>([]);
+  const { toast } = useToast();
 
   const form = useForm<InvoiceFormValues>({
     resolver: zodResolver(formSchema),
@@ -89,7 +91,6 @@ export function InvoiceForm({ db, userId, isOpen, onClose, invoice }: InvoiceFor
   });
 
   // Calculate live totals for UI display only.
-  // We do NOT use form.setValue here to avoid infinite render loops/input lag.
   const { total: displayTotal } = useMemo(() => 
     calculateInvoiceTotals(watchedItems || []), 
   [watchedItems]);
@@ -131,8 +132,20 @@ export function InvoiceForm({ db, userId, isOpen, onClose, invoice }: InvoiceFor
       total: finalTotal
     };
 
-    await saveInvoice(db, userId, invoice?.id || null, invoiceData);
-    onClose();
+    try {
+        await saveInvoice(db, userId, invoice?.id || null, invoiceData);
+        toast({
+            title: invoice ? "Invoice Updated" : "Invoice Created",
+            description: "The invoice has been saved successfully.",
+        });
+        onClose();
+    } catch (error) {
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Could not save invoice.",
+        });
+    }
   };
 
   return (

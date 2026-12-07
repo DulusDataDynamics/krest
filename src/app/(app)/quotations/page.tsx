@@ -136,14 +136,6 @@ export default function QuotationsPage() {
   };
 
   const handleDeleteClick = (q: Quotation) => {
-    if (q.status !== 'Draft') {
-      toast({
-        variant: 'destructive',
-        title: 'Action Restrictred',
-        description: 'Only draft quotations can be deleted to maintain records.',
-      });
-      return;
-    }
     setQuotationToDelete(q);
     setIsDeleteDialogOpen(true);
   };
@@ -200,6 +192,22 @@ export default function QuotationsPage() {
       const message = `Hi ${client.name},\n\nPlease find your quotation ${q.quotationNumber || q.id.substring(0, 6).toUpperCase()} for R ${q.total.toFixed(2)}.\n\nThank you!`;
       const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
       window.open(url, '_blank');
+  };
+
+  const handleSendEmail = (q: Quotation) => {
+    const client = clients.find(c => c.id === q.clientId);
+    if (!client || !client.email) {
+      toast({
+          variant: 'destructive',
+          title: 'Cannot Send Email',
+          description: 'This client does not have an email address saved.',
+      });
+      return;
+    }
+    const subject = `Quotation ${q.quotationNumber || q.id.substring(0, 6).toUpperCase()} from KREST`;
+    const body = `Hi ${client.name},\n\nPlease find your quotation attached for R ${q.total.toFixed(2)}.\n\nBest regards,\nKREST Team`;
+    const url = `mailto:${client.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(url, '_blank');
   };
 
   const getStatusBadge = (status: QuotationStatus) => {
@@ -315,19 +323,21 @@ export default function QuotationsPage() {
                                 <DropdownMenuSubTrigger><Send className="mr-2 h-4 w-4" /> Share with Client</DropdownMenuSubTrigger>
                                 <DropdownMenuSubContent>
                                     <DropdownMenuItem onSelect={() => handleSendWhatsApp(q)}><MessageSquare className="mr-2 h-4 w-4" /> via WhatsApp</DropdownMenuItem>
-                                    <DropdownMenuItem onSelect={() => handleStatusChange(q.id, 'Sent')}><Mail className="mr-2 h-4 w-4" /> Mark as Sent</DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => handleSendEmail(q)}><Mail className="mr-2 h-4 w-4" /> via Email</DropdownMenuItem>
                                 </DropdownMenuSubContent>
                             </DropdownMenuSub>
                             <DropdownMenuSub>
                                 <DropdownMenuSubTrigger>Change Status</DropdownMenuSubTrigger>
                                 <DropdownMenuSubContent>
-                                    <DropdownMenuItem onSelect={() => handleStatusChange(q.id, 'Accepted')}>Mark as Accepted</DropdownMenuItem>
-                                    <DropdownMenuItem onSelect={() => handleStatusChange(q.id, 'Declined')}>Mark as Declined</DropdownMenuItem>
-                                    <DropdownMenuItem onSelect={() => handleStatusChange(q.id, 'Expired')}>Mark as Expired</DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => handleStatusChange(q.id, 'Draft')}>Draft</DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => handleStatusChange(q.id, 'Sent')}>Sent</DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => handleStatusChange(q.id, 'Accepted')}>Accepted</DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => handleStatusChange(q.id, 'Declined')}>Declined</DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => handleStatusChange(q.id, 'Expired')}>Expired</DropdownMenuItem>
                                 </DropdownMenuSubContent>
                             </DropdownMenuSub>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem onSelect={() => handleDeleteClick(q)} className="text-destructive font-bold" disabled={q.status !== 'Draft'}>
+                            <DropdownMenuItem onSelect={() => handleDeleteClick(q)} className="text-destructive font-bold">
                               <Trash className="mr-2 h-4 w-4" /> Delete
                             </DropdownMenuItem>
                           </DropdownMenuContent>
@@ -371,7 +381,7 @@ export default function QuotationsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle className="text-2xl font-black text-destructive">Confirm Deletion</AlertDialogTitle>
             <AlertDialogDescription className="text-lg">
-              This will permanently delete this draft quotation. This action cannot be undone.
+              This will permanently delete this quotation. This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
